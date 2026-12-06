@@ -1,0 +1,44 @@
+{
+  "themes": [
+    {
+      "id": "sheep",
+      "name": "小羊新年",
+      "background": "images/sheep-borderless.png",
+      "accent": "A3271D",
+      "body": "332820",
+      "secondary": "8A6540",
+      "heading_font": "Songti SC",
+      "body_font": "Songti SC"
+    },
+    {
+      "id": "star",
+      "name": "星星人灵感",
+      "background": "images/star-borderless.png",
+      "accent": "345A83",
+      "body": "303C48",
+      "secondary": "5E7F9B",
+      "heading_font": "Heiti SC",
+      "body_font": "Songti SC"
+    },
+    {
+      "id": "garden",
+      "name": "春日花园",
+      "background": "images/garden-borderless.png",
+      "accent": "526B43",
+      "body": "354032",
+      "secondary": "7C865D",
+      "heading_font": "Songti SC",
+      "body_font": "Songti SC"
+    },
+    {
+      "id": "cloud",
+      "name": "云朵彩虹",
+      "background": "images/cloud-borderless.png",
+      "accent": "795A94",
+      "body": "433B4C",
+      "secondary": "8B749B",
+      "heading_font": "Heiti SC",
+      "body_font": "Songti SC"
+    }
+  ]
+}
