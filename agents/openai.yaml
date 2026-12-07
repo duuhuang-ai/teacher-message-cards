@@ -1,4 +1,4 @@
 interface:
   display_name: "期末评语生成 Skill"
-  short_description: "先选版式，或逆向参考图后变化再设计；每次新写内容，生成Word和PDF评语卡"
-  default_prompt: "使用 $teacher-message-cards 制作期末评语卡：先选版式或提供参考图，有图先逆向结构提示词再变化设计，每次新写整套正文，生成裁剪即用的Word/PDF。"
+  short_description: "参考图保留风格小幅调整，先预览确认，再按Skill新写评语并生成Word和PDF"
+  default_prompt: "使用 $teacher-message-cards 制作期末评语卡：先选版式或提供参考图，有图先逆向并保留原风格小幅调整，给我排版预览，确认后再按Skill写作体系新写正文，生成可编辑Word/PDF。"
