@@ -4,6 +4,8 @@
 
 先完成版式选择或参考图选择，再确定正文、小标题是否需要和套数。没有用户选择、明确参考或代选授权时不要运行构建器。每次新制作按writing.md重新撰写正文，保存为本次work/input.json；历史assets/comments.json仅作参考，不是默认输入。只有明确沿用原文、只改排版或修正当前稿时复用该稿；历史资产不修改。
 
+有参考图时，生图前先按styles.md完成work/reference-analysis.md（结构逆向与变化方案）及work/generation-prompt.txt（变化后的新提示词），先向用户说明保留与变化，再生成无字底图。除用户明确要求先确认外不暂停。不能只把原图交给工具要求复刻；生成后对照参考检查实质变化，再进入排版。用户图片和这些过程文件不作为公开Skill资产。
+
 ## 构建接口
 
 使用load_workspace_dependencies返回的Python，变量PYTHON、SKILL_DIR仅表示本次解析路径。
