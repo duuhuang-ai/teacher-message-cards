@@ -1,62 +1,53 @@
-# 生产与脚本接口
+# 构建、渲染与交付
 
-从本技能目录运行脚本不要求固定cwd。以下以`SKILL_DIR`指当前技能目录，`PYTHON`指load_workspace_dependencies返回的Python；变量不替代系统环境配置。
+## 先确认输入
 
-## 本次新视觉与文案
+先完成版式选择或参考图选择，再确定正文、小标题是否需要和套数。没有用户选择、明确参考或代选授权时不要运行构建器。每次新制作按writing.md重新撰写正文，保存为本次work/input.json；历史assets/comments.json仅作参考，不是默认输入。只有明确沿用原文、只改排版或修正当前稿时复用该稿；历史资产不修改。
+
+## 构建接口
+
+使用load_workspace_dependencies返回的Python，变量PYTHON、SKILL_DIR仅表示本次解析路径。
 
 ```bash
-"$PYTHON" "$SKILL_DIR/scripts/build_cards.py" --theme-config /absolute/task/work/themes.json --output-dir /absolute/task/work/build --year 2027
+"$PYTHON" "$SKILL_DIR/scripts/build_cards.py" --input /absolute/task/work/input.json --layout illustration --theme-config /absolute/task/work/themes.json --output-dir /absolute/task/work/build --prefix YYYY-MM-DD-评语卡-v01
 ```
 
-先按风格规则生成本次新底图和主题JSON；不要把直接运行脚本复用素材库当成一次新设计。未指定风格时主题JSON只放一套新设计的羊年主题，默认64条共8页；用户提供参考图或指定其他主题时放所要求的主题，多套须有明确要求。`--limit 8`每套只生成一页样张；`--styles`筛选主题JSON中的ID。不传`--theme-config`会使用素材库旧底图，仅供明确沿用或内部排版检查。`--prefix YYYY-MM-DD-老师寄语-v01`可指定文件前缀，不包含目录，遇到已有目的文件会报错，不覆盖。
+--layout与--input必填。layout可选decorative（喜庆装饰）、text（清爽文字）、illustration（插画陪伴）；底图必须匹配正文区。--limit 8只用于样张或内部测试。构建器按输入条数构建，未指定数量时先新写64条。--styles筛选主题配置ID；--year仅为兼容旧调用的可选元数据，不印到卡片。目的文件已存在时拒绝覆盖。
 
-外部文案用`--input /absolute/task/work/comments.json`，结构为数组。每项至少有`comment`；可选`name`。示例：
+构建器拒绝套内重复正文，默认拒绝与历史参考库完全相同的正文。可重复传--previous-input /absolute/prior/input.json，检查最近批次的原文复用；这只能检查全文相同，仍需人工审阅首句、建议、期待和实质近似。--reuse-copy仅用于用户明确授权沿用原文、当前稿排版修订或内部历史回归测试，不能用于新制作绕过检查。
+
+外部输入用--input，数组每项至少有comment，可选card_title（仅需要印短标题时显式填写，最多12字符）。无name字段要求，无姓名空栏；历史name/title等元数据不进入印刷。标题不要含年份固定标题或分类标签，正文60—90字符、一段，不含刺耳标签。例：
 
 ```json
 [
-  {"name":"", "comment":"正文为60—90字的一段寄语。实际使用时写入完整内容，此处仅说明字段。"}
+  {"card_title": "把想法说出来", "comment": "此处写完整的60—90字正文。不要用这句示意文本直接生成。"}
 ]
 ```
 
-成绩、特点、风格、原文标题等其他字段仅作选文元数据，不进入印刷。姓名为空时印姓名空栏；有姓名时印真实姓名。输入校验在写文件前执行，拒绝空数组、多行正文、超字数和刺耳标签；有真实姓名的输入需来源于用户。
-
-## 自定义视觉
-
-新风格JSON含`themes`数组，背景路径相对JSON或用绝对路径。用`--theme-config /absolute/task/work/themes.json`，此时只使用JSON内的主题，不附加羊年或其他主题。
-
+themes.json格式：
 ```json
-{
-  "themes": [
-    {
-      "id": "reference",
-      "name": "参考风格",
-      "background": "reference-background.png",
-      "accent": "795A94",
-      "body": "433B4C",
-      "secondary": "8B749B",
-      "heading_font": "Heiti SC",
-      "body_font": "Songti SC"
-    }
-  ]
-}
+{"themes":[{"id":"chosen-style","name":"所选风格","background":"background.png","accent":"795A94","body":"433B4C","secondary":"8B749B","heading_font":"Heiti SC","body_font":"Songti SC"}]}
 ```
 
-颜色为不带井号的6位hex。字体要在当前环境可用，必要时换用已有中文字体。高级布局变化应复制脚本到任务work目录改造，不强迫参考图套默认构图。
+背景相对主题JSON或绝对路径；同一套可统一底图。需要多角色动作或自定义正文区时，复制脚本到任务work适配，仍显式读取本次input.json，不能写死历史正文路径。普通新制作用imagegen重新创作底图；当前稿仅重写文案可保留已选视觉，旧素材仅用于明确沿用或内部测试。
 
-## 渲染核验
+## 结构与核验
 
-采用2列×4行，每张9.2×6.133厘米，横纵各保留4毫米空白作为默认间距，仅按用户明确要求调整。构建后以borderless_layout.py转换为无填充、无轮廓的原生文本框，避免Word表格编辑网格线。文本框内部须设置自动换行（VML `mso-wrap-style:square`），不能用`mso-wrap-style:none`，否则WPS会让正文跨卡片溢出。形状与页面正文的外部环绕可保持none，不要混淆内部换行与外部环绕。底图使用无框版本，不保留装饰边框，不加分隔线或裁切线。整版居中，左右打印留白各1.1厘米。
+A4竖版21×29.7厘米，每张9.2×6.133厘米、横纵间距4毫米、左右安全留白各1.1厘米。可选短标题、正文、固定“爱你的老师”，无年份标题、姓名栏或签名空栏。不加整页横幅/分类标题/封面。允许底图装饰框，不添加分隔线/裁切线。
 
-构建器每套输出`.docx`和`.manifest.json`。按documents技能定位当前`render_docx.py`，用bundled运行时和LibreOffice转换，每套独立渲染目录，添加`--emit_pdf`。需要自定义字体搜索时使用任务工作区fontconfig，不改系统配置。
+原生文本框无填充无轮廓，VML内部mso-wrap-style:square（不能none）；外部环绕可none。最终无表格网格，小标题/正文/落款均可编辑。构建器输出docx与manifest，其中layout、card_title及文字区供坐标核验。空白末页位置不印底图或空文本框。
 
-从依赖运行时定位pdftotext，用`-bbox-layout final.pdf layout.html`获取PDF文字坐标，然后：
+按documents技能运行render_docx.py --emit_pdf，用bundled LibreOffice，字体缺失时创建任务fontconfig指向已有系统字体，不改系统。然后从同运行时解析pdftotext：
 
 ```bash
-"$PYTHON" "$SKILL_DIR/scripts/verify_cards.py" --manifest /absolute/task/work/build/theme.manifest.json --docx /absolute/task/work/build/theme.docx --bbox /absolute/task/work/render/layout.html
+pdftotext -bbox-layout final.pdf /absolute/task/work/render/layout.html
+"$PYTHON" "$SKILL_DIR/scripts/verify_cards.py" --manifest /absolute/task/work/build/cards.manifest.json --docx /absolute/task/work/build/cards.docx --bbox /absolute/task/work/render/layout.html
 ```
 
-默认整套为64条、8页，单套交付1份Word和1份PDF。用户指定数量时核验页数为ceil(条数/8)，每页最多8张，末页只印实际条数的底图，核对统一标题、签名、姓名及每条正文的PDF提取文本。它不能识别插画遮挡，所以仍须逐页查看最终PNG。若正文落在预期文字区之外，修正排版再渲染，不放宽核验来绕过问题。
+核对原生文本框正文/可选标题/落款、A4、ceil(数量/8)页、每卡全部文字和安全区。旧manifest仍按历史结构核验，不能因此生成旧结构新成品。文本坐标不能发现插画遮字，仍须逐页看全部PNG。修改后重新渲染，不放宽核验绕过缺陷。
 
-WPS兼容核验：实际打开最终Word，查看首末页的卡片正文、落款与间距，确认总页数。跳到文末后继续滚动至最后一排完整露出，再核对末页；浮动文本框的位置可能使光标停在下一页上方。检查文字按卡片内部宽度换行、不跨卡重叠、插画不遮字。未实际打开时不得声称已在WPS验证。
+有WPS兼容历史时，在WPS实际查看首末页、页数与正文自动换行；滚动让最后一排完全露出。未实际打开不得声称验证通过。
 
-导出时只把核验后的Word/PDF放outputs；多套可提供ZIP，包内仅含`.docx`与`.pdf`，按风格分目录。打包后核对每套各1份Word和1份PDF；默认单套共2个文件；仅用户要求四套时共8个文件。页面PNG、风格对比图、原始输入、manifest、字体缓存、坐标文件和核验日志留work，不放进成品包或默认展示。用户另行明确要求图片时才提供图片，不额外印成封面。
+## 交付
+
+用户选择只要Word/只要PDF时按选择提供，未指定则提供两种。Word原生文字可编辑，PDF保留文字用于打印；不保证任意PDF阅读器可直接编辑。仅核验通过的docx/pdf放outputs，页面PNG、原始输入、manifest、字体缓存和日志留work。多套ZIP仅含要求的docx/pdf，不默认交付图片。

@@ -24,7 +24,7 @@ def apply_textboxes(doc, *, width=9.2, height=9.2 / 1.5, gap_x=.4, gap_y=.4,
         anchor.append(props)
         for i in range(8):
             cell = table.cell(i // 2, i % 2)
-            if not ''.join(cell._tc.itertext()).strip():
+            if not any((t.text or '').strip() for t in cell._tc.findall('.//' + qn('w:t'))):
                 continue
             run = OxmlElement('w:r')
             pict = OxmlElement('w:pict')

@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import re
+import unicodedata
 
 from docx import Document
 from borderless_layout import apply_textboxes
@@ -18,7 +19,12 @@ W, H, GX, GY = 9.2, 9.2 / 1.5, .4, .4
 LEFT = (21 - 2 * W - GX) / 2
 TOP = (29.7 - 4 * H - 3 * GY) / 2
 TOP_MARGIN = TOP
-SIGNATURE = '爱你的老师 ________'
+SIGNATURE = '爱你的老师'
+LAYOUTS = {
+    'decorative': dict(left=1.05, right=2.65, chars_per_line=15, signature_left=2.1),
+    'text': dict(left=.65, right=.65, chars_per_line=21, signature_left=5.5),
+    'illustration': dict(left=.62, right=2.8, chars_per_line=16, signature_left=2.5),
+}
 
 
 def element(tag, **attrs):
@@ -92,11 +98,40 @@ def load_records(path, limit):
             raise ValueError(f'Entry {i}: one paragraph of 60–90 characters required; got {len(text)}.')
         if any(term in text for term in ['差', '烂', '愚笨', '垫底', '落后', '该生']):
             raise ValueError(f'Entry {i}: contains a prohibited description.')
-        name = row.get('name') or ''
-        if not isinstance(name, str) or any(c in name for c in '\n\r\t'):
-            raise ValueError(f'Entry {i}: name must be a single-line string.')
-        result.append(dict(comment=text, name=name.strip()))
+        title = row.get('card_title', '')
+        if not isinstance(title, str) or any(c in title for c in '\n\r\t') or len(title.strip()) > 12:
+            raise ValueError(f'Entry {i}: card_title must be a single line of at most 12 characters.')
+        result.append(dict(comment=text, card_title=title.strip()))
     return result
+
+
+def validate_copy(records, previous_inputs=(), reuse_copy=False):
+    """Reject repeated copy; layout revisions may explicitly retain existing text."""
+    def normalized(text):
+        return re.sub(r'\s+', '', unicodedata.normalize('NFKC', text))
+
+    seen = {}
+    for index, row in enumerate(records, 1):
+        key = normalized(row['comment'])
+        if key in seen:
+            raise ValueError(f'Entries {seen[key]} and {index}: duplicate body; write distinct comments.')
+        seen[key] = index
+    if reuse_copy:
+        return
+    historical = set()
+    for source in [SKILL / 'assets/comments.json', *previous_inputs]:
+        data = json.loads(source.read_text(encoding='utf-8'))
+        if not isinstance(data, list) or any(
+            not isinstance(row, dict) or not isinstance(row.get('comment'), str) for row in data
+        ):
+            raise ValueError(f'History input must be an array of comment records: {source}')
+        historical.update(normalized(row['comment']) for row in data)
+    reused = [index for key, index in seen.items() if key in historical]
+    if reused:
+        raise ValueError(
+            f'Entries {reused}: historical copy reused. Write new comments for a new set; '
+            'use --reuse-copy only for explicitly authorized reuse or a current-draft revision.'
+        )
 
 
 def load_themes(path, requested):
@@ -132,12 +167,13 @@ def load_themes(path, requested):
     return result
 
 
-def build(theme, records, year, path):
+def build(theme, records, year, path, layout):
+    spec = LAYOUTS[layout]
     doc = Document()
     normal = doc.styles['Normal']
     normal.font.name, normal.font.size = theme['body_font'], Pt(10.2)
     normal.paragraph_format.space_before = normal.paragraph_format.space_after = Pt(0)
-    doc.core_properties.title = f'{year}老师寄语 {theme["name"]}'
+    doc.core_properties.title = f'期末评语卡 {theme["name"]}'
     doc.core_properties.author = ''
     pages = [records[i:i + 8] for i in range(0, len(records), 8)]
     for page_index, items in enumerate(pages):
@@ -173,41 +209,50 @@ def build(theme, records, year, path):
             cell = table.cell(i // 2, i % 2)
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
             family = theme['body_font']
-            paragraph(cell, '', 1, 10, theme['body'], first=True, family=family)
-            paragraph(cell, f'{year}·老师寄语', 12.5, 18, theme['accent'], after=4,
-                      right=.6, bold=True, family=theme['heading_font'])
-            name = item['name'] if item['name'] else '________ '
-            paragraph(cell, name + '同学：', 8.8, 11, theme['secondary'], after=5, family=family)
-            estimated_lines = math.ceil(len(item['comment']) / 16)
+            paragraph(cell, '', 1, 18, theme['body'], first=True, family=family)
+            if item['card_title']:
+                paragraph(cell, item['card_title'], 12.5, 18, theme['accent'], after=5,
+                          left=spec['left'], right=spec['right'], bold=True, family=theme['heading_font'])
+            estimated_lines = math.ceil(len(item['comment']) / spec['chars_per_line'])
+            # Reserve a predictable signature band above any bottom illustration.
+            content_height = 18 + (23 if item['card_title'] else 0) + estimated_lines * 13.2
             paragraph(cell, item['comment'], 10.2, 13.2, theme['body'],
-                      after=4 + max(0, 6 - estimated_lines) * 13.2, family=family)
-            paragraph(cell, SIGNATURE, 8.4, 10.5, theme['secondary'], left=2.0, family=family)
+                      after=max(4, 125 - content_height), family=family,
+                      left=spec['left'], right=spec['right'])
+            paragraph(cell, SIGNATURE, 8.4, 10.5, theme['secondary'],
+                      left=spec['signature_left'], right=spec['right'], family=family)
     tiny(doc.add_paragraph())
     apply_textboxes(doc, width=W, height=H, gap_x=GX, gap_y=GY, left=LEFT, top=TOP)
     doc.save(path)
-    manifest = dict(year=year, title=f'{year}·老师寄语', signature=SIGNATURE,
+    manifest = dict(schema_version=2, layout=layout, year=year, signature=SIGNATURE,
                     theme=theme, total=len(records), pages=pages,
                     geometry=dict(left_cm=LEFT, top_cm=TOP, card_w_cm=W, card_h_cm=H,
-                                  gap_x_cm=GX, gap_y_cm=GY, text_top_cm=1.5, text_bottom_cm=4.7))
+                                  gap_x_cm=GX, gap_y_cm=GY,
+                                  text_left_cm=spec['left'], text_right_cm=W-spec['right'],
+                                  text_top_cm=.3, text_bottom_cm=5.15))
     return manifest
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--input', type=Path, default=SKILL / 'assets/comments.json')
+    p.add_argument('--input', type=Path, required=True, help='Task-specific JSON copy; new sets require newly written comments.')
+    p.add_argument('--previous-input', type=Path, action='append', default=[], help='Previous task JSON to check for reused bodies; repeatable.')
+    p.add_argument('--reuse-copy', action='store_true', help='Retain copy only for explicitly authorized reuse or a current-draft revision.')
     p.add_argument('--theme-config', type=Path, default=SKILL / 'assets/themes.json')
     p.add_argument('--styles', help='Comma-separated theme IDs; default sheep for bundled config, all themes for custom config.')
+    p.add_argument('--layout', required=True, choices=sorted(LAYOUTS), help='Select the user-chosen card layout before building.')
     p.add_argument('--output-dir', required=True, type=Path)
-    p.add_argument('--prefix', help='Filename prefix; defaults to YEAR-老师寄语-v01.')
-    p.add_argument('--year', default='2027')
+    p.add_argument('--prefix', help='Filename prefix; defaults to 期末评语卡-v01.')
+    p.add_argument('--year', default='', help='Optional legacy metadata; never printed on cards.')
     p.add_argument('--limit', type=int)
     args = p.parse_args()
-    if not re.fullmatch(r'\d{4}', args.year): p.error('--year must contain four digits.')
-    if args.prefix is None: args.prefix = f'{args.year}-老师寄语-v01'
+    if args.year and not re.fullmatch(r'\d{4}', args.year): p.error('--year must contain four digits when provided.')
+    if args.prefix is None: args.prefix = '期末评语卡-v01'
     if not args.prefix or '/' in args.prefix or '\\' in args.prefix or args.prefix in ['.', '..']:
         p.error('--prefix must be a filename prefix without directories.')
     try:
         records = load_records(args.input.resolve(), args.limit)
+        validate_copy(records, args.previous_input, args.reuse_copy)
         requested = args.styles
         if requested is None and args.theme_config.resolve() == (SKILL / 'assets/themes.json').resolve():
             requested = 'sheep'
@@ -220,7 +265,7 @@ def main():
         args.output_dir.mkdir(parents=True, exist_ok=True)
         for theme, stem in targets:
             docx = Path(str(stem) + '.docx')
-            manifest = build(theme, records, args.year, docx)
+            manifest = build(theme, records, args.year, docx, args.layout)
             Path(str(stem) + '.manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
             print(json.dumps(dict(docx=str(docx), cards=len(records), pages=len(manifest['pages'])), ensure_ascii=False))
     except (ValueError, KeyError, OSError) as error:

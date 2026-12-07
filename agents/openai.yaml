@@ -1,4 +1,4 @@
 interface:
   display_name: "期末评语生成 Skill"
-  short_description: "默认一套羊年主题、每次换新样式，交付A4八张老师寄语Word和PDF"
-  default_prompt: "使用 $teacher-message-cards（期末评语生成 Skill）生成2027老师寄语卡；未指定风格时默认只做一套羊年主题并重新设计样式；有参考图或指定其他风格则按要求，成品只交付可编辑Word和PDF。"
+  short_description: "先选版式或参考图，每次新写内容，生成裁剪即用的A4八张评语卡Word和PDF"
+  default_prompt: "使用 $teacher-message-cards 制作期末评语卡：先让我选版式或提供参考图，每次新制作重新写整套正文，最后生成无姓名空栏的Word/PDF。旧文案仅作写法参考，只有明确沿用或修改当前稿时才保留原文。"
