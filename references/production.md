@@ -31,7 +31,7 @@ themes.json格式：
 {"themes":[{"id":"chosen-style","name":"所选风格","background":"background.png","accent":"795A94","body":"433B4C","secondary":"8B749B","heading_font":"Heiti SC","body_font":"Songti SC"}]}
 ```
 
-以上themes.json与build_cards.py用于新参考自定义流程。已有样式走[可携带样式包及专用构建器](approved-styles.md)，固定逐格文字区、字体和构图；imagegen引用包内实际底图只作细节变体。背景相对配置或绝对路径；同套统一。新参考需要自定义正文区时在任务work适配，仍读取本次input.json，不写死历史路径。当前稿仅重写文案可保留已选视觉。
+背景相对主题JSON或绝对路径；同一套可统一底图。需要多角色动作或自定义正文区时，复制脚本到任务work适配，仍显式读取本次input.json，不能写死历史正文路径。普通新制作用imagegen重新创作底图；当前稿仅重写文案可保留已选视觉，旧素材仅用于明确沿用或内部测试。
 
 ## 数量与样稿衔接
 
