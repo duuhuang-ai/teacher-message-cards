@@ -1,0 +1,1090 @@
+{
+  "schema_version": 1,
+  "id": "red-gold-lambs",
+  "name": "红金萌羊",
+  "background_mode": "page",
+  "background": "background.png",
+  "page": {
+    "width_cm": 21,
+    "height_cm": 29.7,
+    "left_cm": 1.1,
+    "top_cm": 3.1,
+    "card_w_cm": 9.2,
+    "card_h_cm": 6.133333333333333,
+    "gap_cm": 0.4
+  },
+  "fields": [
+    {
+      "kind": "page_heading",
+      "band_pt": {
+        "x": 155.9055,
+        "y": 23.5276,
+        "w": 283.4646,
+        "h": 42.5197
+      },
+      "align": "center",
+      "line_pt": 35.0,
+      "runs": [
+        {
+          "text": "羊年成长寄语",
+          "font": "Heiti SC",
+          "size": 28.0,
+          "color": "FFF299",
+          "bold": true
+        }
+      ],
+      "position": null
+    },
+    {
+      "kind": "flag",
+      "band_pt": {
+        "x": 48.189,
+        "y": 102.3307,
+        "w": 53.8583,
+        "h": 25.5118
+      },
+      "align": "center",
+      "line_pt": 8.4,
+      "runs": [
+        {
+          "text": "成长\n寄语",
+          "font": "Heiti SC",
+          "size": 8.0,
+          "color": "FFF5C4",
+          "bold": true
+        }
+      ],
+      "position": 0
+    },
+    {
+      "kind": "title",
+      "band_pt": {
+        "x": 99.8962,
+        "y": 98.3622,
+        "w": 133.2283,
+        "h": 28.3465
+      },
+      "align": "center",
+      "line_pt": 21.5,
+      "runs": [
+        {
+          "text": "用心起步",
+          "font": "Kaiti SC",
+          "size": 16.0,
+          "color": "9E140A",
+          "bold": true,
+          "binding": "card_title"
+        }
+      ],
+      "position": 0
+    },
+    {
+      "kind": "body",
+      "band_pt": {
+        "x": 47.0551,
+        "y": 141.7323,
+        "w": 136.063,
+        "h": 68.0315
+      },
+      "align": "both",
+      "line_pt": 13.2,
+      "runs": [
+        {
+          "text": "老师欣赏你做事时的认真劲儿。开始一项任务，先想清要做到什么程度，再安排顺序，会让用心更有效。希望你少些忙乱，多些心中有数的踏实。",
+          "font": "Songti SC",
+          "size": 10.0,
+          "color": "241F1D",
+          "bold": false,
+          "binding": "comment"
+        }
+      ],
+      "position": 0
+    },
+    {
+      "kind": "label",
+      "band_pt": {
+        "x": 41.3261,
+        "y": 220.8333,
+        "w": 59.5276,
+        "h": 11.9055
+      },
+      "align": "center",
+      "line_pt": 9.3,
+      "runs": [
+        {
+          "text": "暖心寄语",
+          "font": "Heiti SC",
+          "size": 6.5,
+          "color": "57301A",
+          "bold": true
+        }
+      ],
+      "position": 0
+    },
+    {
+      "kind": "motto",
+      "band_pt": {
+        "x": 48.1276,
+        "y": 236.8243,
+        "w": 130.3937,
+        "h": 14.1732
+      },
+      "align": "center",
+      "line_pt": 10.8,
+      "runs": [
+        {
+          "text": "认真起步，踏实向前。",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false,
+          "binding": "motto"
+        }
+      ],
+      "position": 0
+    },
+    {
+      "kind": "signature",
+      "band_pt": {
+        "x": 206.9291,
+        "y": 239.2441,
+        "w": 70.8661,
+        "h": 12.189
+      },
+      "align": "right",
+      "line_pt": 11.3,
+      "runs": [
+        {
+          "text": "爱你的老师",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false
+        }
+      ],
+      "position": 0
+    },
+    {
+      "kind": "flag",
+      "band_pt": {
+        "x": 320.315,
+        "y": 102.3307,
+        "w": 53.8583,
+        "h": 25.5118
+      },
+      "align": "center",
+      "line_pt": 8.4,
+      "runs": [
+        {
+          "text": "成长\n寄语",
+          "font": "Heiti SC",
+          "size": 8.0,
+          "color": "FFF5C4",
+          "bold": true
+        }
+      ],
+      "position": 1
+    },
+    {
+      "kind": "title",
+      "band_pt": {
+        "x": 372.4843,
+        "y": 98.3622,
+        "w": 133.2283,
+        "h": 28.3465
+      },
+      "align": "center",
+      "line_pt": 21.5,
+      "runs": [
+        {
+          "text": "学问有路",
+          "font": "Kaiti SC",
+          "size": 16.0,
+          "color": "9E140A",
+          "bold": true,
+          "binding": "card_title"
+        }
+      ],
+      "position": 1
+    },
+    {
+      "kind": "body",
+      "band_pt": {
+        "x": 319.1811,
+        "y": 141.7323,
+        "w": 136.063,
+        "h": 68.0315
+      },
+      "align": "both",
+      "line_pt": 13.2,
+      "runs": [
+        {
+          "text": "弄懂一个知识点的高兴，值得慢慢体会。遇到新内容，先找出已经知道的部分，再接着学。老师盼你带着积累向前，发现知识之间更多的联系。",
+          "font": "Songti SC",
+          "size": 10.0,
+          "color": "241F1D",
+          "bold": false,
+          "binding": "comment"
+        }
+      ],
+      "position": 1
+    },
+    {
+      "kind": "label",
+      "band_pt": {
+        "x": 313.8445,
+        "y": 220.8333,
+        "w": 59.5276,
+        "h": 11.9055
+      },
+      "align": "center",
+      "line_pt": 9.3,
+      "runs": [
+        {
+          "text": "暖心寄语",
+          "font": "Heiti SC",
+          "size": 6.5,
+          "color": "57301A",
+          "bold": true
+        }
+      ],
+      "position": 1
+    },
+    {
+      "kind": "motto",
+      "band_pt": {
+        "x": 320.576,
+        "y": 236.7541,
+        "w": 130.3937,
+        "h": 14.1732
+      },
+      "align": "center",
+      "line_pt": 10.8,
+      "runs": [
+        {
+          "text": "学一点，懂一点，乐在其中。",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false,
+          "binding": "motto"
+        }
+      ],
+      "position": 1
+    },
+    {
+      "kind": "signature",
+      "band_pt": {
+        "x": 479.0551,
+        "y": 239.2441,
+        "w": 70.8661,
+        "h": 12.189
+      },
+      "align": "right",
+      "line_pt": 11.3,
+      "runs": [
+        {
+          "text": "爱你的老师",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false
+        }
+      ],
+      "position": 1
+    },
+    {
+      "kind": "flag",
+      "band_pt": {
+        "x": 48.189,
+        "y": 287.5276,
+        "w": 53.8583,
+        "h": 25.5118
+      },
+      "align": "center",
+      "line_pt": 8.4,
+      "runs": [
+        {
+          "text": "成长\n寄语",
+          "font": "Heiti SC",
+          "size": 8.0,
+          "color": "FFF5C4",
+          "bold": true
+        }
+      ],
+      "position": 2
+    },
+    {
+      "kind": "title",
+      "band_pt": {
+        "x": 99.4056,
+        "y": 283.5591,
+        "w": 133.2283,
+        "h": 28.3465
+      },
+      "align": "center",
+      "line_pt": 21.5,
+      "runs": [
+        {
+          "text": "巧手生花",
+          "font": "Kaiti SC",
+          "size": 16.0,
+          "color": "9E140A",
+          "bold": true,
+          "binding": "card_title"
+        }
+      ],
+      "position": 2
+    },
+    {
+      "kind": "body",
+      "band_pt": {
+        "x": 47.0551,
+        "y": 326.9291,
+        "w": 136.063,
+        "h": 68.0315
+      },
+      "align": "both",
+      "line_pt": 13.2,
+      "runs": [
+        {
+          "text": "小小的作品，也能装下许多想法。你对制作的兴趣很可贵，不妨多试一种组合的办法，比较效果再决定。愿你在动手时保持好奇，发现巧思。",
+          "font": "Songti SC",
+          "size": 10.0,
+          "color": "241F1D",
+          "bold": false,
+          "binding": "comment"
+        }
+      ],
+      "position": 2
+    },
+    {
+      "kind": "label",
+      "band_pt": {
+        "x": 41.4662,
+        "y": 404.3412,
+        "w": 59.5276,
+        "h": 11.9055
+      },
+      "align": "center",
+      "line_pt": 9.3,
+      "runs": [
+        {
+          "text": "暖心寄语",
+          "font": "Heiti SC",
+          "size": 6.5,
+          "color": "57301A",
+          "bold": true
+        }
+      ],
+      "position": 2
+    },
+    {
+      "kind": "motto",
+      "band_pt": {
+        "x": 48.1276,
+        "y": 420.914,
+        "w": 130.3937,
+        "h": 14.1732
+      },
+      "align": "center",
+      "line_pt": 10.8,
+      "runs": [
+        {
+          "text": "手中有创意，尝试有乐趣。",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false,
+          "binding": "motto"
+        }
+      ],
+      "position": 2
+    },
+    {
+      "kind": "signature",
+      "band_pt": {
+        "x": 206.9291,
+        "y": 424.4409,
+        "w": 70.8661,
+        "h": 12.189
+      },
+      "align": "right",
+      "line_pt": 11.3,
+      "runs": [
+        {
+          "text": "爱你的老师",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false
+        }
+      ],
+      "position": 2
+    },
+    {
+      "kind": "flag",
+      "band_pt": {
+        "x": 320.315,
+        "y": 287.5276,
+        "w": 53.8583,
+        "h": 25.5118
+      },
+      "align": "center",
+      "line_pt": 8.4,
+      "runs": [
+        {
+          "text": "成长\n寄语",
+          "font": "Heiti SC",
+          "size": 8.0,
+          "color": "FFF5C4",
+          "bold": true
+        }
+      ],
+      "position": 3
+    },
+    {
+      "kind": "title",
+      "band_pt": {
+        "x": 372.6255,
+        "y": 283.5591,
+        "w": 133.2283,
+        "h": 28.3465
+      },
+      "align": "center",
+      "line_pt": 21.5,
+      "runs": [
+        {
+          "text": "认真可贵",
+          "font": "Kaiti SC",
+          "size": 16.0,
+          "color": "9E140A",
+          "bold": true,
+          "binding": "card_title"
+        }
+      ],
+      "position": 3
+    },
+    {
+      "kind": "body",
+      "band_pt": {
+        "x": 319.1811,
+        "y": 326.9291,
+        "w": 136.063,
+        "h": 68.0315
+      },
+      "align": "both",
+      "line_pt": 13.2,
+      "runs": [
+        {
+          "text": "愿意认真完成分内的事，就是值得肯定的态度。结果不如期待时，先看看哪一步还能做好。希望你关注可以调整的地方，让每次用心都有着落。",
+          "font": "Songti SC",
+          "size": 10.0,
+          "color": "241F1D",
+          "bold": false,
+          "binding": "comment"
+        }
+      ],
+      "position": 3
+    },
+    {
+      "kind": "label",
+      "band_pt": {
+        "x": 314.1251,
+        "y": 404.3412,
+        "w": 59.5276,
+        "h": 11.9055
+      },
+      "align": "center",
+      "line_pt": 9.3,
+      "runs": [
+        {
+          "text": "暖心寄语",
+          "font": "Heiti SC",
+          "size": 6.5,
+          "color": "57301A",
+          "bold": true
+        }
+      ],
+      "position": 3
+    },
+    {
+      "kind": "motto",
+      "band_pt": {
+        "x": 320.8565,
+        "y": 420.914,
+        "w": 130.3937,
+        "h": 14.1732
+      },
+      "align": "center",
+      "line_pt": 10.8,
+      "runs": [
+        {
+          "text": "看见用心，也珍惜过程。",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false,
+          "binding": "motto"
+        }
+      ],
+      "position": 3
+    },
+    {
+      "kind": "signature",
+      "band_pt": {
+        "x": 479.0551,
+        "y": 424.4409,
+        "w": 70.8661,
+        "h": 12.189
+      },
+      "align": "right",
+      "line_pt": 11.3,
+      "runs": [
+        {
+          "text": "爱你的老师",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false
+        }
+      ],
+      "position": 3
+    },
+    {
+      "kind": "flag",
+      "band_pt": {
+        "x": 48.189,
+        "y": 472.7244,
+        "w": 53.8583,
+        "h": 25.5118
+      },
+      "align": "center",
+      "line_pt": 8.4,
+      "runs": [
+        {
+          "text": "成长\n寄语",
+          "font": "Heiti SC",
+          "size": 8.0,
+          "color": "FFF5C4",
+          "bold": true
+        }
+      ],
+      "position": 4
+    },
+    {
+      "kind": "title",
+      "band_pt": {
+        "x": 97.2322,
+        "y": 468.7559,
+        "w": 133.2283,
+        "h": 28.3465
+      },
+      "align": "center",
+      "line_pt": 21.5,
+      "runs": [
+        {
+          "text": "细读有味",
+          "font": "Kaiti SC",
+          "size": 16.0,
+          "color": "9E140A",
+          "bold": true,
+          "binding": "card_title"
+        }
+      ],
+      "position": 4
+    },
+    {
+      "kind": "body",
+      "band_pt": {
+        "x": 47.0551,
+        "y": 512.126,
+        "w": 136.063,
+        "h": 68.0315
+      },
+      "align": "both",
+      "line_pt": 13.2,
+      "runs": [
+        {
+          "text": "读书时肯停下来琢磨，是值得珍惜的习惯。选一句印象深的话，想想它为何写在这里，换个说法又会怎样。期待你读懂故事，也读出文字的讲究。",
+          "font": "Songti SC",
+          "size": 10.0,
+          "color": "241F1D",
+          "bold": false,
+          "binding": "comment"
+        }
+      ],
+      "position": 4
+    },
+    {
+      "kind": "label",
+      "band_pt": {
+        "x": 41.3961,
+        "y": 585.5355,
+        "w": 59.5276,
+        "h": 11.9055
+      },
+      "align": "center",
+      "line_pt": 9.3,
+      "runs": [
+        {
+          "text": "暖心寄语",
+          "font": "Heiti SC",
+          "size": 6.5,
+          "color": "57301A",
+          "bold": true
+        }
+      ],
+      "position": 4
+    },
+    {
+      "kind": "motto",
+      "band_pt": {
+        "x": 48.1276,
+        "y": 605.5476,
+        "w": 130.3937,
+        "h": 14.1732
+      },
+      "align": "center",
+      "line_pt": 10.8,
+      "runs": [
+        {
+          "text": "书页慢翻，发现常新。",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false,
+          "binding": "motto"
+        }
+      ],
+      "position": 4
+    },
+    {
+      "kind": "signature",
+      "band_pt": {
+        "x": 206.9291,
+        "y": 609.6378,
+        "w": 70.8661,
+        "h": 12.189
+      },
+      "align": "right",
+      "line_pt": 11.3,
+      "runs": [
+        {
+          "text": "爱你的老师",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false
+        }
+      ],
+      "position": 4
+    },
+    {
+      "kind": "flag",
+      "band_pt": {
+        "x": 320.315,
+        "y": 472.7244,
+        "w": 53.8583,
+        "h": 25.5118
+      },
+      "align": "center",
+      "line_pt": 8.4,
+      "runs": [
+        {
+          "text": "成长\n寄语",
+          "font": "Heiti SC",
+          "size": 8.0,
+          "color": "FFF5C4",
+          "bold": true
+        }
+      ],
+      "position": 5
+    },
+    {
+      "kind": "title",
+      "band_pt": {
+        "x": 371.6443,
+        "y": 468.7559,
+        "w": 133.2283,
+        "h": 28.3465
+      },
+      "align": "center",
+      "line_pt": 21.5,
+      "runs": [
+        {
+          "text": "勇于开口",
+          "font": "Kaiti SC",
+          "size": 16.0,
+          "color": "9E140A",
+          "bold": true,
+          "binding": "card_title"
+        }
+      ],
+      "position": 5
+    },
+    {
+      "kind": "body",
+      "band_pt": {
+        "x": 319.1811,
+        "y": 512.126,
+        "w": 136.063,
+        "h": 68.0315
+      },
+      "align": "both",
+      "line_pt": 13.2,
+      "runs": [
+        {
+          "text": "心里有想说的话，就给它一个被听见的机会。可以先和伙伴说说，再把要点告诉大家，不要求一开始就流利。老师会认真听，愿你表达得更自在。",
+          "font": "Songti SC",
+          "size": 10.0,
+          "color": "241F1D",
+          "bold": false,
+          "binding": "comment"
+        }
+      ],
+      "position": 5
+    },
+    {
+      "kind": "label",
+      "band_pt": {
+        "x": 314.1251,
+        "y": 585.5355,
+        "w": 59.5276,
+        "h": 11.9055
+      },
+      "align": "center",
+      "line_pt": 9.3,
+      "runs": [
+        {
+          "text": "暖心寄语",
+          "font": "Heiti SC",
+          "size": 6.5,
+          "color": "57301A",
+          "bold": true
+        }
+      ],
+      "position": 5
+    },
+    {
+      "kind": "motto",
+      "band_pt": {
+        "x": 320.7865,
+        "y": 605.5476,
+        "w": 130.3937,
+        "h": 14.1732
+      },
+      "align": "center",
+      "line_pt": 10.8,
+      "runs": [
+        {
+          "text": "让想法有声音，让表达更自在。",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false,
+          "binding": "motto"
+        }
+      ],
+      "position": 5
+    },
+    {
+      "kind": "signature",
+      "band_pt": {
+        "x": 479.0551,
+        "y": 609.6378,
+        "w": 70.8661,
+        "h": 12.189
+      },
+      "align": "right",
+      "line_pt": 11.3,
+      "runs": [
+        {
+          "text": "爱你的老师",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false
+        }
+      ],
+      "position": 5
+    },
+    {
+      "kind": "flag",
+      "band_pt": {
+        "x": 48.189,
+        "y": 657.9213,
+        "w": 53.8583,
+        "h": 25.5118
+      },
+      "align": "center",
+      "line_pt": 8.4,
+      "runs": [
+        {
+          "text": "成长\n寄语",
+          "font": "Heiti SC",
+          "size": 8.0,
+          "color": "FFF5C4",
+          "bold": true
+        }
+      ],
+      "position": 6
+    },
+    {
+      "kind": "title",
+      "band_pt": {
+        "x": 98.7749,
+        "y": 653.9528,
+        "w": 133.2283,
+        "h": 28.3465
+      },
+      "align": "center",
+      "line_pt": 21.5,
+      "runs": [
+        {
+          "text": "照顾细节",
+          "font": "Kaiti SC",
+          "size": 16.0,
+          "color": "9E140A",
+          "bold": true,
+          "binding": "card_title"
+        }
+      ],
+      "position": 6
+    },
+    {
+      "kind": "body",
+      "band_pt": {
+        "x": 47.0551,
+        "y": 697.3228,
+        "w": 136.063,
+        "h": 68.0315
+      },
+      "align": "both",
+      "line_pt": 13.2,
+      "runs": [
+        {
+          "text": "做事细致，让你留意到容易略过的地方。把这份长处用在整理步骤上，发现不妥便调整。希望你既看见小处，也记得整体目标，让细心真正帮忙。",
+          "font": "Songti SC",
+          "size": 10.0,
+          "color": "241F1D",
+          "bold": false,
+          "binding": "comment"
+        }
+      ],
+      "position": 6
+    },
+    {
+      "kind": "label",
+      "band_pt": {
+        "x": 41.4662,
+        "y": 772.1521,
+        "w": 59.5276,
+        "h": 11.9055
+      },
+      "align": "center",
+      "line_pt": 9.3,
+      "runs": [
+        {
+          "text": "暖心寄语",
+          "font": "Heiti SC",
+          "size": 6.5,
+          "color": "57301A",
+          "bold": true
+        }
+      ],
+      "position": 6
+    },
+    {
+      "kind": "motto",
+      "band_pt": {
+        "x": 48.1276,
+        "y": 791.0412,
+        "w": 130.3937,
+        "h": 14.1732
+      },
+      "align": "center",
+      "line_pt": 10.8,
+      "runs": [
+        {
+          "text": "细处用心，做事有章法。",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false,
+          "binding": "motto"
+        }
+      ],
+      "position": 6
+    },
+    {
+      "kind": "signature",
+      "band_pt": {
+        "x": 206.9291,
+        "y": 794.8346,
+        "w": 70.8661,
+        "h": 12.189
+      },
+      "align": "right",
+      "line_pt": 11.3,
+      "runs": [
+        {
+          "text": "爱你的老师",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false
+        }
+      ],
+      "position": 6
+    },
+    {
+      "kind": "flag",
+      "band_pt": {
+        "x": 320.315,
+        "y": 657.9213,
+        "w": 53.8583,
+        "h": 25.5118
+      },
+      "align": "center",
+      "line_pt": 8.4,
+      "runs": [
+        {
+          "text": "成长\n寄语",
+          "font": "Heiti SC",
+          "size": 8.0,
+          "color": "FFF5C4",
+          "bold": true
+        }
+      ],
+      "position": 7
+    },
+    {
+      "kind": "title",
+      "band_pt": {
+        "x": 371.2229,
+        "y": 653.9528,
+        "w": 133.2283,
+        "h": 28.3465
+      },
+      "align": "center",
+      "line_pt": 21.5,
+      "runs": [
+        {
+          "text": "心有期待",
+          "font": "Kaiti SC",
+          "size": 16.0,
+          "color": "9E140A",
+          "bold": true,
+          "binding": "card_title"
+        }
+      ],
+      "position": 7
+    },
+    {
+      "kind": "body",
+      "band_pt": {
+        "x": 319.1811,
+        "y": 697.3228,
+        "w": 136.063,
+        "h": 68.0315
+      },
+      "align": "both",
+      "line_pt": 13.2,
+      "runs": [
+        {
+          "text": "给下一段学习留一个小期待吧。它可以是弄懂一类问题，也能是养成一种习惯，选好就认真做上一阵。愿你在实践中找到方向，收获踏实的快乐。",
+          "font": "Songti SC",
+          "size": 10.0,
+          "color": "241F1D",
+          "bold": false,
+          "binding": "comment"
+        }
+      ],
+      "position": 7
+    },
+    {
+      "kind": "label",
+      "band_pt": {
+        "x": 314.1251,
+        "y": 772.1521,
+        "w": 59.5276,
+        "h": 11.9055
+      },
+      "align": "center",
+      "line_pt": 9.3,
+      "runs": [
+        {
+          "text": "暖心寄语",
+          "font": "Heiti SC",
+          "size": 6.5,
+          "color": "57301A",
+          "bold": true
+        }
+      ],
+      "position": 7
+    },
+    {
+      "kind": "motto",
+      "band_pt": {
+        "x": 320.576,
+        "y": 791.0412,
+        "w": 130.3937,
+        "h": 14.1732
+      },
+      "align": "center",
+      "line_pt": 10.8,
+      "runs": [
+        {
+          "text": "把小小期待，过成日常收获。",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false,
+          "binding": "motto"
+        }
+      ],
+      "position": 7
+    },
+    {
+      "kind": "signature",
+      "band_pt": {
+        "x": 479.0551,
+        "y": 794.8346,
+        "w": 70.8661,
+        "h": 12.189
+      },
+      "align": "right",
+      "line_pt": 11.3,
+      "runs": [
+        {
+          "text": "爱你的老师",
+          "font": "Songti SC",
+          "size": 8.0,
+          "color": "57301A",
+          "bold": false
+        }
+      ],
+      "position": 7
+    }
+  ],
+  "invariants": [
+    "暖米白、朱红与金黄，圆润深棕勾线，非水彩/毛毡",
+    "红金圆角框、红旗签、八个右侧小羊动作，左侧正文",
+    "粉金暖心寄语区、顶部横幅与各格校准后的文字位置",
+    "以最后居中修正版为准，不从旧构建脚本猜坐标"
+  ],
+  "allowed_variations": [
+    "八格现有角色的表情、围巾纹样",
+    "不扩大占位的手持小道具细节"
+  ],
+  "provenance": {
+    "approved_date": "2026-12-08",
+    "docx_name": "2026-12-08-红金萌羊期末评语-64条整套-居中修正版-v02.docx",
+    "docx_sha256": "0cd476854c1a97e473a4325bdd0e0a62a9d3cb8759a366d9f41514f07ce94d3b",
+    "background_sha256": "47f8f96a8fa58f55b9b3b7dee11a4ead94f992b4f1fcdc0af757732cb088bc05",
+    "baseline_sha256": "10d3abacd519cf7d7ecdc461d1fc080b8ab23a26d342fc18be25d2190336e163",
+    "validation_name": "final-visual-verification.json",
+    "note": "AI生成底图；参数提取自实际交付原生Word，不包含用户参考图或真实学生资料。"
+  }
+}
